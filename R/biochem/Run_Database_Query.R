@@ -34,7 +34,8 @@ Run_Database_Query <- function(sql_file, host, port, sid, username, password) {
     "(CONNECT_DATA=(SID=", sid, ")))", sep = "")
 
   # use username/password authentication
-  conn <- ROracle::dbConnect(drv, username=username, password=password, dbname = connect.string, encoding="UTF-8")
+  Sys.setlocale("LC_CTYPE", "French_Canada.utf8") #pour les caractères spéciaux
+  conn <- ROracle::dbConnect(drv, username=username, password=password, dbname = connect.string)
   #"windows-1252"
   # run SQL statement by creating first a resultSet object
   rs <- dbSendQuery(conn, data[[1]])

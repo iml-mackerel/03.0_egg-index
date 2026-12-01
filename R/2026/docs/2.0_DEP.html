@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+<meta name="date" content="2026-11-30" />
+
+<title>Read</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+.tocify-subheader {
+  display: inline;
+}
+.tocify-subheader .tocify-item {
+  font-size: 0.95em;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Mackerel Egg production</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="0.0_settings.html">
+    <span class="fa fa-cogs"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="1.0_read.html">Read</a>
+</li>
+<li>
+  <a href="2.0_DEP.html">DEP</a>
+</li>
+<li>
+  <a href="3.0_Spawning.html">Spawning</a>
+</li>
+<li>
+  <a href="3.0_Spawning_female_sensitivity.html">Spawning female sensitivity</a>
+</li>
+<li>
+  <a href="4.0_TEP.html">TEP</a>
+</li>
+<li>
+  <a href="5.0_Exploration.html">Exploration</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Read</h1>
+<h4 class="date">2026-11-30</h4>
+
+</div>
+
+
+<pre class="r"><code>##### my packages ################################################################################
+## CRAN
+cran.packages &lt;- c(&#39;tidyverse&#39;,&#39;boot&#39;,&#39;magrittr&#39;,&#39;ggpmisc&#39;,&#39;ggpubr&#39;,&#39;ggthemes&#39;,&#39;mgcv&#39;,&#39;nngeo&#39;,
+                   &#39;fields&#39;, &#39;inlabru&#39;, &#39;sf&#39;, &#39;PresenceAbsence&#39;, &#39;verification&#39;, &#39;raster&#39;,
+                   &#39;scales&#39;, &#39;nlme&#39;,&#39;nls.multstart&#39;, &#39;stringr&#39;, &#39;ggforce&#39;,&quot;readxl&quot;, &quot;marmap&quot;, &quot;fmesher&quot;)
+
+
+install.this &lt;- cran.packages[!(cran.packages %in% utils::installed.packages()[,&quot;Package&quot;])]
+if(length(install.this)&gt;=1) install.packages(install.this)
+dummy &lt;- lapply(cran.packages, require, character.only = TRUE)
+
+## github
+git.packages &lt;- c(&#39;catchR&#39;,&#39;DFOdata&#39;,&#39;CCAM&#39;, &#39;INLA&#39;)
+install.this &lt;- git.packages[!(git.packages %in% utils::installed.packages()[,&quot;Package&quot;])]
+if(&#39;catchR&#39; %in% install.this)  devtools::install_github(&quot;iml-assess/catchR@eli_parallel&quot;)
+if(&#39;DFOdata&#39; %in% install.this)  devtools::install_github(&quot;iml-assess/DFOdata&quot;)
+if(&#39;CCAM&#39; %in% install.this)  devtools::install_github(&quot;elisvb/CCAM&quot;)
+if(&#39;INLA&#39; %in% install.this)install.packages(&quot;INLA&quot;,repos=c(getOption(&quot;repos&quot;),INLA=&quot;https://inla.r-inla-download.org/R/stable&quot;), dep=TRUE)
+
+dummy &lt;- lapply(git.packages, require, character.only = TRUE)
+
+##### source R directory  ############################################################################
+#invisible(sapply(list.files(pattern=&quot;[.]R$&quot;, path=&quot;R/&quot;, full.names=TRUE), source))
+
+##### my ggplot theme ################################################################################
+theme_set(theme_mackerel())             # theme_mackerel from catchR
+update_geom_defaults(&quot;line&quot;, list(size = 1))  # no idea why somethimes I get fat lines otherwise
+
+##### passwords databases #############################################################################
+source(&quot;../../bdOracle.R&quot;)
+
+source(paste0(&quot;utils/basemap.R&quot;)) #if error &quot;plot new has not been call&quot;, restart R, package compatibility issues
+source(paste0(&quot;utils/mackerel_fun_incubation.R&quot;)) # Mackerel incubation .
+source(paste0(&quot;utils/spatial_projections.R&quot;))#
+source(paste0(&quot;utils/extract_biochem.R&quot;))
+source(paste0(&quot;utils/extract_T0_10.R&quot;))
+source(paste0(&quot;INLA/Mesh.R&quot;))
+source(paste0(&quot;INLA/INLA_ZAG_covar_Stations.R&quot;))
+source(paste0(&quot;INLA/INLA_ZAG_covar_Stations_CV.R&quot;))
+source(paste0(&quot;utils/nlme_boot.R&quot;))
+source(paste0(&quot;INLA/INLA_tw_covar_Stations.R&quot;))
+source(paste0(&quot;INLA/INLA_tw_covar_Stations_CV.R&quot;))
+
+source(paste0(&#39;INLA/plotSpatialFieldCL.R&#39;))
+source(paste0(&#39;INLA/plotSmoother.R&#39;))
+source(paste0(&#39;INLA/model_validation.R&#39;))
+source(paste0(&#39;INLA/get_prediction_grid.R&#39;))
+# load odbc library
+library(ROracle)
+folder &lt;- &quot;../biochem&quot;
+r_files &lt;- list.files(folder, pattern = &quot;\\.[rR]$&quot;, full.names = TRUE, recursive = TRUE)
+invisible(lapply(r_files, function(f) source(f)))
+
+log10p1_trans = function() scales::trans_new(&quot;log10p1&quot;, transform=function(x) log10(x+1), inverse=function(x) (10^x)-1)#inverse function is necessary for legend
+
+#source(paste0(&quot;R/&quot;,year_to_report,&quot;/INLA/getvar.R&quot;)) # needs to be retought</code></pre>
+<div id="dep" class="section level1 tabset" number="1">
+<h1 class="tabset"><span class="header-section-number">1</span> DEP</h1>
+<div id="inla-mesh" class="section level2" number="1.1">
+<h2><span class="header-section-number">1.1</span> INLA Mesh</h2>
+<pre class="r"><code>###INLA mesh###
+setwd(rprojroot::find_rstudio_root_file())
+load(file=paste0(&quot;data/&quot;,my.year,&quot;/eggt1.RData&quot;))
+
+loc_egg1 &lt;- make_boundary(dat = eggt1, year=my.year, trajet = 1)
+## Deleting source `data/2026/INLA/prediction_grid_area2026_trajet1.shp&#39; using driver `ESRI Shapefile&#39;
+## Writing layer `prediction_grid_area2026_trajet1&#39; to data source `data/2026/INLA/prediction_grid_area2026_trajet1.shp&#39; using driver `ESRI Shapefile&#39;
+## Writing 1 features with 0 fields and geometry type Polygon.
+make_mesh(range = 150, Loc = loc_egg1, year=my.year, trajet = 1)
+## Reading layer `prediction_grid_area2026_trajet1&#39; from data source `C:\LEHOUX\Maquereau\iml-mackerel\03.0_egg-index\data\2026\INLA\prediction_grid_area2026_trajet1.shp&#39; using driver `ESRI Shapefile&#39;
+## Simple feature collection with 1 feature and 1 field
+## Geometry type: POLYGON
+## Dimension:     XY
+## Bounding box:  xmin: 154156.8 ymin: 207793.2 xmax: 606003.4 ymax: 569285.9
+## Projected CRS: NAD83 / Quebec Lambert
+
+# prediction grid for INLA
+predstation &lt;- expand_grid(distinct(eggt1 %&gt;% dplyr::select(year)), eggt1 %&gt;% group_by(station) %&gt;% dplyr::summarise(x = mean(longitude, na.rm = T), y = mean(latitude, na.rm = T)) %&gt;% mutate(station = as.factor(station))) %&gt;%  
+  st_as_sf(coords=c(&quot;x&quot;, &quot;y&quot;), crs=4326, remove=F) %&gt;%  st_transform(lcc)
+
+predstation&lt;- bind_cols(predstation, st_coordinates(predstation) %&gt;%  as.data.frame() %&gt;%  dplyr::rename(X.m=X, Y.m=Y)) %&gt;%  st_drop_geometry()
+
+saveRDS(predstation, paste0(&quot;data/&quot;,my.year,&quot;/INLA/prediction_grid_station&quot;, my.year, &quot;.RDS&quot;))
+</code></pre>
+</div>
+<div id="spatial-field" class="section level2" number="1.2">
+<h2><span class="header-section-number">1.2</span> Spatial field</h2>
+<pre class="r"><code>setwd(rprojroot::find_rstudio_root_file())
+if(new) INLA_ZAG(dat = eggt1, res_mesh = 150, res_pred = &quot;station&quot;, year=my.year, Rvar = &quot;DEP&quot;, trajet = 1)
+
+res_mesh = 150
+res_pred = &quot;station&quot;
+myfamily = &quot;ZAG&quot;
+minw = -10
+maxw = 10
+smoother = F
+Rvar = &quot;DEP&quot;
+trajet=1
+name = paste0(Rvar, &quot;_INLA_mesh&quot;, res_mesh,&quot;km_pred_&quot;,res_pred,&quot;_&quot;,myfamily,my.year,&quot;_trajet&quot;,trajet)
+ 
+  #extract predictions#
+get_prediction_grid(dir=paste0(&quot;results/&quot;,my.year,&quot;/INLA/&quot;), dir.out=paste0(&quot;results/&quot;,my.year,&quot;/INLA/predictions/&quot;),name=name, trans=&quot;&quot;)
+
+  #plot random field#
+spfield&lt;-  plotSpatialFieldCL(dir=paste0(&quot;results/&quot;,my.year,&quot;/INLA/&quot;),name=name ,minw=minw, maxw=maxw, my.year=my.year)
+ 
+annotate_figure(spfield[[1]], &quot;Bernouilli&quot;)</code></pre>
+<p><img src="2.0_DEP_files/figure-html/inla%20analysis-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>annotate_figure(spfield[[2]],&quot;Gamma&quot;)</code></pre>
+<p><img src="2.0_DEP_files/figure-html/inla%20analysis-2.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+</div>
+<div id="coefficients" class="section level2" number="1.3">
+<h2><span class="header-section-number">1.3</span> Coefficients</h2>
+<pre class="r"><code> setwd(rprojroot::find_rstudio_root_file())
+  plotSmoother(dir=paste0(&quot;results/&quot;,my.year,&quot;/INLA/&quot;),name=name, subfamily=&quot;binomial&quot;,smoother=smoother)
+  plotSmoother(dir=paste0(&quot;results/&quot;,my.year,&quot;/INLA/&quot;),name=name, subfamily=&quot;gamma&quot;,smoother=smoother)
+  
+  
+  fixed_effect1 &lt;-  read.delim(paste0(&quot;results/&quot;,my.year,&quot;/INLA/fixed_effects_&quot;,name,&quot;binomial&quot;, &quot;.txt&quot;))
+kable(fixed_effect1, caption=&quot;fixed effect Bernoulli model&quot;)</code></pre>
+<table>
+<caption>fixed effect Bernoulli model</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="right">mean</th>
+<th align="right">sd</th>
+<th align="right">X0.025quant</th>
+<th align="right">X0.975quant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Intercept</td>
+<td align="right">3.7180761</td>
+<td align="right">3.883111</td>
+<td align="right">-3.895978</td>
+<td align="right">11.3328237</td>
+</tr>
+<tr class="even">
+<td align="left">station1.1</td>
+<td align="right">-0.2872697</td>
+<td align="right">3.938794</td>
+<td align="right">-8.010594</td>
+<td align="right">7.4366031</td>
+</tr>
+<tr class="odd">
+<td align="left">station1.2</td>
+<td align="right">0.1115536</td>
+<td align="right">3.938380</td>
+<td align="right">-7.611014</td>
+<td align="right">7.8345523</td>
+</tr>
+<tr class="even">
+<td align="left">station1.3</td>
+<td align="right">-4.1435066</td>
+<td align="right">3.914410</td>
+<td align="right">-11.820299</td>
+<td align="right">3.5312867</td>
+</tr>
+<tr class="odd">
+<td align="left">station1.4</td>
+<td align="right">-6.3311977</td>
+<td align="right">3.938935</td>
+<td align="right">-14.057481</td>
+<td align="right">1.3903785</td>
+</tr>
+<tr class="even">
+<td align="left">station1.5</td>
+<td align="right">-7.8544092</td>
+<td align="right">3.987137</td>
+<td align="right">-15.678690</td>
+<td align="right">-0.0415099</td>
+</tr>
+<tr class="odd">
+<td align="left">station10.1</td>
+<td align="right">3.1272715</td>
+<td align="right">4.086338</td>
+<td align="right">-4.883594</td>
+<td align="right">11.1423883</td>
+</tr>
+<tr class="even">
+<td align="left">station11.1</td>
+<td align="right">3.4160202</td>
+<td align="right">4.098725</td>
+<td align="right">-4.617071</td>
+<td align="right">11.4575723</td>
+</tr>
+<tr class="odd">
+<td align="left">station12.1</td>
+<td align="right">2.2889787</td>
+<td align="right">4.043894</td>
+<td align="right">-5.636355</td>
+<td align="right">10.2233052</td>
+</tr>
+<tr class="even">
+<td align="left">station2.1</td>
+<td align="right">2.7666085</td>
+<td align="right">4.047448</td>
+<td align="right">-5.167562</td>
+<td align="right">10.7059153</td>
+</tr>
+<tr class="odd">
+<td align="left">station2.2</td>
+<td align="right">0.0919518</td>
+<td align="right">3.937993</td>
+<td align="right">-7.629812</td>
+<td align="right">7.8142391</td>
+</tr>
+<tr class="even">
+<td align="left">station2.3</td>
+<td align="right">-1.4687330</td>
+<td align="right">3.911869</td>
+<td align="right">-9.139689</td>
+<td align="right">6.2019001</td>
+</tr>
+<tr class="odd">
+<td align="left">station2.4</td>
+<td align="right">-2.1611821</td>
+<td align="right">3.907921</td>
+<td align="right">-9.824587</td>
+<td align="right">5.5015188</td>
+</tr>
+<tr class="even">
+<td align="left">station2.5</td>
+<td align="right">-4.3351154</td>
+<td align="right">3.910192</td>
+<td align="right">-12.003644</td>
+<td align="right">3.3314018</td>
+</tr>
+<tr class="odd">
+<td align="left">station2.6</td>
+<td align="right">-6.4953548</td>
+<td align="right">3.934666</td>
+<td align="right">-14.213005</td>
+<td align="right">1.2180963</td>
+</tr>
+<tr class="even">
+<td align="left">station3.1</td>
+<td align="right">1.9013477</td>
+<td align="right">4.002908</td>
+<td align="right">-5.946009</td>
+<td align="right">9.7527186</td>
+</tr>
+<tr class="odd">
+<td align="left">station3.2</td>
+<td align="right">-0.3369494</td>
+<td align="right">3.931106</td>
+<td align="right">-8.045278</td>
+<td align="right">7.3717618</td>
+</tr>
+<tr class="even">
+<td align="left">station3.3</td>
+<td align="right">1.5496075</td>
+<td align="right">3.982641</td>
+<td align="right">-6.258606</td>
+<td align="right">9.3606061</td>
+</tr>
+<tr class="odd">
+<td align="left">station3.4</td>
+<td align="right">-0.2956786</td>
+<td align="right">3.927434</td>
+<td align="right">-7.996875</td>
+<td align="right">7.4057614</td>
+</tr>
+<tr class="even">
+<td align="left">station3.5</td>
+<td align="right">0.5069745</td>
+<td align="right">3.939998</td>
+<td align="right">-7.218558</td>
+<td align="right">8.2333575</td>
+</tr>
+<tr class="odd">
+<td align="left">station3.6</td>
+<td align="right">-2.8345895</td>
+<td align="right">3.904684</td>
+<td align="right">-10.491717</td>
+<td align="right">4.8216979</td>
+</tr>
+<tr class="even">
+<td align="left">station3.7</td>
+<td align="right">-3.8188687</td>
+<td align="right">3.908988</td>
+<td align="right">-11.484766</td>
+<td align="right">3.8455420</td>
+</tr>
+<tr class="odd">
+<td align="left">station3.8</td>
+<td align="right">-6.1604156</td>
+<td align="right">3.929042</td>
+<td align="right">-13.866780</td>
+<td align="right">1.5422485</td>
+</tr>
+<tr class="even">
+<td align="left">station3.9</td>
+<td align="right">-6.7347439</td>
+<td align="right">3.945721</td>
+<td align="right">-14.474664</td>
+<td align="right">0.9998410</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.1</td>
+<td align="right">1.9141462</td>
+<td align="right">4.004129</td>
+<td align="right">-5.935252</td>
+<td align="right">9.7683001</td>
+</tr>
+<tr class="even">
+<td align="left">station4.2</td>
+<td align="right">0.8901898</td>
+<td align="right">3.961119</td>
+<td align="right">-6.876405</td>
+<td align="right">8.6583683</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.3</td>
+<td align="right">1.4599271</td>
+<td align="right">3.983710</td>
+<td align="right">-6.350465</td>
+<td align="right">9.2729379</td>
+</tr>
+<tr class="even">
+<td align="left">station4.4</td>
+<td align="right">0.7014058</td>
+<td align="right">3.946588</td>
+<td align="right">-7.036938</td>
+<td align="right">8.4408259</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.5</td>
+<td align="right">-0.2762094</td>
+<td align="right">3.920643</td>
+<td align="right">-7.964080</td>
+<td align="right">7.4119166</td>
+</tr>
+<tr class="even">
+<td align="left">station4.6</td>
+<td align="right">-2.2282535</td>
+<td align="right">3.904931</td>
+<td align="right">-9.885702</td>
+<td align="right">5.4286741</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.7</td>
+<td align="right">-3.1600304</td>
+<td align="right">3.906738</td>
+<td align="right">-10.821250</td>
+<td align="right">4.5002233</td>
+</tr>
+<tr class="even">
+<td align="left">station4.8</td>
+<td align="right">-4.2476536</td>
+<td align="right">3.910972</td>
+<td align="right">-11.917470</td>
+<td align="right">3.4206209</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.9</td>
+<td align="right">-6.8505168</td>
+<td align="right">3.944058</td>
+<td align="right">-14.587116</td>
+<td align="right">0.8808565</td>
+</tr>
+<tr class="even">
+<td align="left">station5.1</td>
+<td align="right">31.8922467</td>
+<td align="right">11.494268</td>
+<td align="right">9.353504</td>
+<td align="right">54.4317957</td>
+</tr>
+<tr class="odd">
+<td align="left">station5.2</td>
+<td align="right">-0.8544985</td>
+<td align="right">3.915758</td>
+<td align="right">-8.532877</td>
+<td align="right">6.8239616</td>
+</tr>
+<tr class="even">
+<td align="left">station5.3</td>
+<td align="right">-0.8133882</td>
+<td align="right">3.916524</td>
+<td align="right">-8.493225</td>
+<td align="right">6.8666200</td>
+</tr>
+<tr class="odd">
+<td align="left">station5.4</td>
+<td align="right">-0.9312797</td>
+<td align="right">3.914312</td>
+<td align="right">-8.606727</td>
+<td align="right">6.7444424</td>
+</tr>
+<tr class="even">
+<td align="left">station5.5</td>
+<td align="right">-1.9470606</td>
+<td align="right">3.907702</td>
+<td align="right">-9.609884</td>
+<td align="right">5.7153597</td>
+</tr>
+<tr class="odd">
+<td align="left">station5.6</td>
+<td align="right">-2.9855969</td>
+<td align="right">3.907271</td>
+<td align="right">-10.647873</td>
+<td align="right">4.6756902</td>
+</tr>
+<tr class="even">
+<td align="left">station5.7</td>
+<td align="right">-4.8681781</td>
+<td align="right">3.918297</td>
+<td align="right">-12.552951</td>
+<td align="right">2.8139016</td>
+</tr>
+<tr class="odd">
+<td align="left">station6.1</td>
+<td align="right">0.0717528</td>
+<td align="right">3.936887</td>
+<td align="right">-7.647959</td>
+<td align="right">7.7917536</td>
+</tr>
+<tr class="even">
+<td align="left">station6.2</td>
+<td align="right">0.8071145</td>
+<td align="right">3.952644</td>
+<td align="right">-6.942931</td>
+<td align="right">8.5585963</td>
+</tr>
+<tr class="odd">
+<td align="left">station6.3</td>
+<td align="right">-0.4397025</td>
+<td align="right">3.922894</td>
+<td align="right">-8.131927</td>
+<td align="right">7.2529024</td>
+</tr>
+<tr class="even">
+<td align="left">station6.4</td>
+<td align="right">-0.9562386</td>
+<td align="right">3.915350</td>
+<td align="right">-8.633773</td>
+<td align="right">6.7214639</td>
+</tr>
+<tr class="odd">
+<td align="left">station6.5</td>
+<td align="right">-1.2090051</td>
+<td align="right">3.913769</td>
+<td align="right">-8.883568</td>
+<td align="right">6.4654686</td>
+</tr>
+<tr class="even">
+<td align="left">station6.6</td>
+<td align="right">-0.8701748</td>
+<td align="right">3.916989</td>
+<td align="right">-8.550977</td>
+<td align="right">6.8106907</td>
+</tr>
+<tr class="odd">
+<td align="left">station6.7</td>
+<td align="right">-3.0972184</td>
+<td align="right">3.911726</td>
+<td align="right">-10.768339</td>
+<td align="right">4.5726985</td>
+</tr>
+<tr class="even">
+<td align="left">station6.8</td>
+<td align="right">-5.0294276</td>
+<td align="right">3.962781</td>
+<td align="right">-12.802253</td>
+<td align="right">2.7391126</td>
+</tr>
+<tr class="odd">
+<td align="left">station7.1</td>
+<td align="right">2.9945164</td>
+<td align="right">4.079152</td>
+<td align="right">-5.001756</td>
+<td align="right">10.9960635</td>
+</tr>
+<tr class="even">
+<td align="left">station7.2</td>
+<td align="right">1.8479564</td>
+<td align="right">3.995585</td>
+<td align="right">-5.985310</td>
+<td align="right">9.6846817</td>
+</tr>
+<tr class="odd">
+<td align="left">station7.3</td>
+<td align="right">0.6328244</td>
+<td align="right">3.952824</td>
+<td align="right">-7.117232</td>
+<td align="right">8.3850209</td>
+</tr>
+<tr class="even">
+<td align="left">station7.4</td>
+<td align="right">0.5984101</td>
+<td align="right">3.949536</td>
+<td align="right">-7.145581</td>
+<td align="right">8.3437645</td>
+</tr>
+<tr class="odd">
+<td align="left">station7.5</td>
+<td align="right">-0.6776753</td>
+<td align="right">3.923363</td>
+<td align="right">-8.371060</td>
+<td align="right">7.0156104</td>
+</tr>
+<tr class="even">
+<td align="left">station7.6</td>
+<td align="right">-2.2685202</td>
+<td align="right">3.912416</td>
+<td align="right">-9.940807</td>
+<td align="right">5.4029306</td>
+</tr>
+<tr class="odd">
+<td align="left">station7.7</td>
+<td align="right">-3.6772168</td>
+<td align="right">3.917635</td>
+<td align="right">-11.360302</td>
+<td align="right">4.0039323</td>
+</tr>
+<tr class="even">
+<td align="left">station8.1</td>
+<td align="right">-0.5995080</td>
+<td align="right">3.927931</td>
+<td align="right">-8.302141</td>
+<td align="right">7.1024584</td>
+</tr>
+<tr class="odd">
+<td align="left">station8.2</td>
+<td align="right">-0.1642183</td>
+<td align="right">3.934305</td>
+<td align="right">-7.878827</td>
+<td align="right">7.5507588</td>
+</tr>
+<tr class="even">
+<td align="left">station8.3</td>
+<td align="right">1.2248375</td>
+<td align="right">3.974001</td>
+<td align="right">-6.566153</td>
+<td align="right">9.0191999</td>
+</tr>
+<tr class="odd">
+<td align="left">station8.4</td>
+<td align="right">3.6436948</td>
+<td align="right">4.132506</td>
+<td align="right">-4.452157</td>
+<td align="right">11.7557537</td>
+</tr>
+<tr class="even">
+<td align="left">station8.5</td>
+<td align="right">3.6025061</td>
+<td align="right">4.109591</td>
+<td align="right">-4.447145</td>
+<td align="right">11.6708839</td>
+</tr>
+<tr class="odd">
+<td align="left">station8.6</td>
+<td align="right">-0.9992371</td>
+<td align="right">3.920414</td>
+<td align="right">-8.686905</td>
+<td align="right">6.6881953</td>
+</tr>
+<tr class="even">
+<td align="left">station8.7</td>
+<td align="right">-1.6888549</td>
+<td align="right">3.918791</td>
+<td align="right">-9.373416</td>
+<td align="right">5.9953234</td>
+</tr>
+<tr class="odd">
+<td align="left">station9.1</td>
+<td align="right">3.2555480</td>
+<td align="right">4.077923</td>
+<td align="right">-4.732889</td>
+<td align="right">11.2607585</td>
+</tr>
+<tr class="even">
+<td align="left">station9.2</td>
+<td align="right">1.6398004</td>
+<td align="right">3.987653</td>
+<td align="right">-6.178317</td>
+<td align="right">9.4605475</td>
+</tr>
+<tr class="odd">
+<td align="left">station9.3</td>
+<td align="right">31.3005375</td>
+<td align="right">11.069654</td>
+<td align="right">9.593594</td>
+<td align="right">53.0068318</td>
+</tr>
+<tr class="even">
+<td align="left">station9.4</td>
+<td align="right">1.8235621</td>
+<td align="right">3.995434</td>
+<td align="right">-6.010351</td>
+<td align="right">9.6590075</td>
+</tr>
+<tr class="odd">
+<td align="left">station9.5</td>
+<td align="right">1.7547228</td>
+<td align="right">3.996406</td>
+<td align="right">-6.080927</td>
+<td align="right">9.5922421</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>
+
+ fixed_effect2 &lt;-  read.delim(paste0(&quot;results/&quot;,my.year,&quot;/INLA/fixed_effects_&quot;,name,&quot;gamma&quot;, &quot;.txt&quot;))
+kable(fixed_effect2, caption=&quot;fixed effect Gamma model&quot;)</code></pre>
+<table>
+<caption>fixed effect Gamma model</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="right">mean</th>
+<th align="right">sd</th>
+<th align="right">X0.025quant</th>
+<th align="right">X0.975quant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Intercept</td>
+<td align="right">1.4031612</td>
+<td align="right">3.864745</td>
+<td align="right">-6.175222</td>
+<td align="right">8.981542</td>
+</tr>
+<tr class="even">
+<td align="left">station1.1</td>
+<td align="right">-0.2516804</td>
+<td align="right">3.879350</td>
+<td align="right">-7.858702</td>
+<td align="right">7.355341</td>
+</tr>
+<tr class="odd">
+<td align="left">station1.2</td>
+<td align="right">-0.4139993</td>
+<td align="right">3.878225</td>
+<td align="right">-8.018811</td>
+<td align="right">7.190818</td>
+</tr>
+<tr class="even">
+<td align="left">station1.3</td>
+<td align="right">-2.0984388</td>
+<td align="right">3.888690</td>
+<td align="right">-9.723771</td>
+<td align="right">5.526899</td>
+</tr>
+<tr class="odd">
+<td align="left">station1.4</td>
+<td align="right">-3.3042802</td>
+<td align="right">3.926430</td>
+<td align="right">-11.003625</td>
+<td align="right">4.395058</td>
+</tr>
+<tr class="even">
+<td align="left">station1.5</td>
+<td align="right">-2.6580170</td>
+<td align="right">3.983887</td>
+<td align="right">-10.470042</td>
+<td align="right">5.153980</td>
+</tr>
+<tr class="odd">
+<td align="left">station10.1</td>
+<td align="right">1.4366037</td>
+<td align="right">3.874765</td>
+<td align="right">-6.161424</td>
+<td align="right">9.034637</td>
+</tr>
+<tr class="even">
+<td align="left">station11.1</td>
+<td align="right">2.6391915</td>
+<td align="right">3.875201</td>
+<td align="right">-4.959691</td>
+<td align="right">10.238080</td>
+</tr>
+<tr class="odd">
+<td align="left">station12.1</td>
+<td align="right">0.5129222</td>
+<td align="right">3.877535</td>
+<td align="right">-7.090540</td>
+<td align="right">8.116385</td>
+</tr>
+<tr class="even">
+<td align="left">station2.1</td>
+<td align="right">-0.2305764</td>
+<td align="right">3.877716</td>
+<td align="right">-7.834391</td>
+<td align="right">7.373244</td>
+</tr>
+<tr class="odd">
+<td align="left">station2.2</td>
+<td align="right">-0.5539674</td>
+<td align="right">3.878345</td>
+<td align="right">-8.159016</td>
+<td align="right">7.051085</td>
+</tr>
+<tr class="even">
+<td align="left">station2.3</td>
+<td align="right">-0.8642960</td>
+<td align="right">3.880146</td>
+<td align="right">-8.472876</td>
+<td align="right">6.744288</td>
+</tr>
+<tr class="odd">
+<td align="left">station2.4</td>
+<td align="right">-2.0232484</td>
+<td align="right">3.879853</td>
+<td align="right">-9.631255</td>
+<td align="right">5.584759</td>
+</tr>
+<tr class="even">
+<td align="left">station2.5</td>
+<td align="right">-2.7553111</td>
+<td align="right">3.889034</td>
+<td align="right">-10.381322</td>
+<td align="right">4.870698</td>
+</tr>
+<tr class="odd">
+<td align="left">station2.6</td>
+<td align="right">-2.5614802</td>
+<td align="right">3.929922</td>
+<td align="right">-10.267672</td>
+<td align="right">5.144703</td>
+</tr>
+<tr class="even">
+<td align="left">station3.1</td>
+<td align="right">0.9155099</td>
+<td align="right">3.878530</td>
+<td align="right">-6.689900</td>
+<td align="right">8.520927</td>
+</tr>
+<tr class="odd">
+<td align="left">station3.2</td>
+<td align="right">0.3876420</td>
+<td align="right">3.879449</td>
+<td align="right">-7.219572</td>
+<td align="right">7.994859</td>
+</tr>
+<tr class="even">
+<td align="left">station3.3</td>
+<td align="right">0.1731923</td>
+<td align="right">3.878651</td>
+<td align="right">-7.432456</td>
+<td align="right">7.778844</td>
+</tr>
+<tr class="odd">
+<td align="left">station3.4</td>
+<td align="right">-0.3641324</td>
+<td align="right">3.879339</td>
+<td align="right">-7.971131</td>
+<td align="right">7.242868</td>
+</tr>
+<tr class="even">
+<td align="left">station3.5</td>
+<td align="right">-0.9918318</td>
+<td align="right">3.877201</td>
+<td align="right">-8.594637</td>
+<td align="right">6.610976</td>
+</tr>
+<tr class="odd">
+<td align="left">station3.6</td>
+<td align="right">-1.5810035</td>
+<td align="right">3.881100</td>
+<td align="right">-9.191456</td>
+<td align="right">6.029450</td>
+</tr>
+<tr class="even">
+<td align="left">station3.7</td>
+<td align="right">-1.5117441</td>
+<td align="right">3.885061</td>
+<td align="right">-9.129966</td>
+<td align="right">6.106475</td>
+</tr>
+<tr class="odd">
+<td align="left">station3.8</td>
+<td align="right">-2.2656152</td>
+<td align="right">3.916043</td>
+<td align="right">-9.944589</td>
+<td align="right">5.413358</td>
+</tr>
+<tr class="even">
+<td align="left">station3.9</td>
+<td align="right">-2.9909941</td>
+<td align="right">3.933829</td>
+<td align="right">-10.704847</td>
+<td align="right">4.722854</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.1</td>
+<td align="right">0.0091756</td>
+<td align="right">3.878957</td>
+<td align="right">-7.597070</td>
+<td align="right">7.615428</td>
+</tr>
+<tr class="even">
+<td align="left">station4.2</td>
+<td align="right">0.9344523</td>
+<td align="right">3.879045</td>
+<td align="right">-6.671968</td>
+<td align="right">8.540877</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.3</td>
+<td align="right">1.1398810</td>
+<td align="right">3.876893</td>
+<td align="right">-6.462321</td>
+<td align="right">8.742086</td>
+</tr>
+<tr class="even">
+<td align="left">station4.4</td>
+<td align="right">-0.2507069</td>
+<td align="right">3.877788</td>
+<td align="right">-7.854663</td>
+<td align="right">7.353252</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.5</td>
+<td align="right">-0.6207901</td>
+<td align="right">3.876193</td>
+<td align="right">-8.221620</td>
+<td align="right">6.980041</td>
+</tr>
+<tr class="even">
+<td align="left">station4.6</td>
+<td align="right">0.2396694</td>
+<td align="right">3.879736</td>
+<td align="right">-7.368109</td>
+<td align="right">7.847446</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.7</td>
+<td align="right">-0.3824767</td>
+<td align="right">3.884466</td>
+<td align="right">-7.999529</td>
+<td align="right">7.234575</td>
+</tr>
+<tr class="even">
+<td align="left">station4.8</td>
+<td align="right">-1.6449456</td>
+<td align="right">3.891592</td>
+<td align="right">-9.275974</td>
+<td align="right">5.986077</td>
+</tr>
+<tr class="odd">
+<td align="left">station4.9</td>
+<td align="right">-3.1306678</td>
+<td align="right">3.920636</td>
+<td align="right">-10.818649</td>
+<td align="right">4.557309</td>
+</tr>
+<tr class="even">
+<td align="left">station5.1</td>
+<td align="right">0.5441693</td>
+<td align="right">3.875789</td>
+<td align="right">-7.055867</td>
+<td align="right">8.144210</td>
+</tr>
+<tr class="odd">
+<td align="left">station5.2</td>
+<td align="right">0.8397631</td>
+<td align="right">3.879024</td>
+<td align="right">-6.766618</td>
+<td align="right">8.446144</td>
+</tr>
+<tr class="even">
+<td align="left">station5.3</td>
+<td align="right">0.3800520</td>
+<td align="right">3.879170</td>
+<td align="right">-7.226615</td>
+<td align="right">7.986719</td>
+</tr>
+<tr class="odd">
+<td align="left">station5.4</td>
+<td align="right">0.6372562</td>
+<td align="right">3.879365</td>
+<td align="right">-6.969795</td>
+<td align="right">8.244307</td>
+</tr>
+<tr class="even">
+<td align="left">station5.5</td>
+<td align="right">1.1981136</td>
+<td align="right">3.879538</td>
+<td align="right">-6.409277</td>
+<td align="right">8.805503</td>
+</tr>
+<tr class="odd">
+<td align="left">station5.6</td>
+<td align="right">-0.8060334</td>
+<td align="right">3.882841</td>
+<td align="right">-8.419902</td>
+<td align="right">6.807832</td>
+</tr>
+<tr class="even">
+<td align="left">station5.7</td>
+<td align="right">-2.4890686</td>
+<td align="right">3.894235</td>
+<td align="right">-10.125281</td>
+<td align="right">5.147138</td>
+</tr>
+<tr class="odd">
+<td align="left">station6.1</td>
+<td align="right">1.3128398</td>
+<td align="right">3.875926</td>
+<td align="right">-6.287465</td>
+<td align="right">8.913148</td>
+</tr>
+<tr class="even">
+<td align="left">station6.2</td>
+<td align="right">0.9006695</td>
+<td align="right">3.877818</td>
+<td align="right">-6.703346</td>
+<td align="right">8.504687</td>
+</tr>
+<tr class="odd">
+<td align="left">station6.3</td>
+<td align="right">0.9772444</td>
+<td align="right">3.878008</td>
+<td align="right">-6.627145</td>
+<td align="right">8.581633</td>
+</tr>
+<tr class="even">
+<td align="left">station6.4</td>
+<td align="right">0.9379232</td>
+<td align="right">3.877704</td>
+<td align="right">-6.665870</td>
+<td align="right">8.541715</td>
+</tr>
+<tr class="odd">
+<td align="left">station6.5</td>
+<td align="right">1.0327729</td>
+<td align="right">3.879079</td>
+<td align="right">-6.573716</td>
+<td align="right">8.639261</td>
+</tr>
+<tr class="even">
+<td align="left">station6.6</td>
+<td align="right">0.3746577</td>
+<td align="right">3.878681</td>
+<td align="right">-7.231052</td>
+<td align="right">7.980367</td>
+</tr>
+<tr class="odd">
+<td align="left">station6.7</td>
+<td align="right">-0.9539308</td>
+<td align="right">3.886083</td>
+<td align="right">-8.574157</td>
+<td align="right">6.666292</td>
+</tr>
+<tr class="even">
+<td align="left">station6.8</td>
+<td align="right">-2.6207411</td>
+<td align="right">3.929480</td>
+<td align="right">-10.326056</td>
+<td align="right">5.084586</td>
+</tr>
+<tr class="odd">
+<td align="left">station7.1</td>
+<td align="right">1.9082627</td>
+<td align="right">3.877681</td>
+<td align="right">-5.695485</td>
+<td align="right">9.512013</td>
+</tr>
+<tr class="even">
+<td align="left">station7.2</td>
+<td align="right">1.9762068</td>
+<td align="right">3.876635</td>
+<td align="right">-5.625489</td>
+<td align="right">9.577905</td>
+</tr>
+<tr class="odd">
+<td align="left">station7.3</td>
+<td align="right">1.7524415</td>
+<td align="right">3.878153</td>
+<td align="right">-5.852231</td>
+<td align="right">9.357114</td>
+</tr>
+<tr class="even">
+<td align="left">station7.4</td>
+<td align="right">1.6585410</td>
+<td align="right">3.876974</td>
+<td align="right">-5.943820</td>
+<td align="right">9.260901</td>
+</tr>
+<tr class="odd">
+<td align="left">station7.5</td>
+<td align="right">1.5816078</td>
+<td align="right">3.878307</td>
+<td align="right">-6.023367</td>
+<td align="right">9.186582</td>
+</tr>
+<tr class="even">
+<td align="left">station7.6</td>
+<td align="right">-0.4418152</td>
+<td align="right">3.879468</td>
+<td align="right">-8.049069</td>
+<td align="right">7.165437</td>
+</tr>
+<tr class="odd">
+<td align="left">station7.7</td>
+<td align="right">-2.0479219</td>
+<td align="right">3.885620</td>
+<td align="right">-9.667239</td>
+<td align="right">5.571392</td>
+</tr>
+<tr class="even">
+<td align="left">station8.1</td>
+<td align="right">0.0535393</td>
+<td align="right">3.876206</td>
+<td align="right">-7.547314</td>
+<td align="right">7.654398</td>
+</tr>
+<tr class="odd">
+<td align="left">station8.2</td>
+<td align="right">2.0922656</td>
+<td align="right">3.879343</td>
+<td align="right">-5.514741</td>
+<td align="right">9.699275</td>
+</tr>
+<tr class="even">
+<td align="left">station8.3</td>
+<td align="right">2.3262283</td>
+<td align="right">3.877447</td>
+<td align="right">-5.277059</td>
+<td align="right">9.929517</td>
+</tr>
+<tr class="odd">
+<td align="left">station8.4</td>
+<td align="right">2.5752918</td>
+<td align="right">3.877956</td>
+<td align="right">-5.028994</td>
+<td align="right">10.179580</td>
+</tr>
+<tr class="even">
+<td align="left">station8.5</td>
+<td align="right">2.1145468</td>
+<td align="right">3.877214</td>
+<td align="right">-5.488284</td>
+<td align="right">9.717379</td>
+</tr>
+<tr class="odd">
+<td align="left">station8.6</td>
+<td align="right">0.2751324</td>
+<td align="right">3.876658</td>
+<td align="right">-7.326609</td>
+<td align="right">7.876875</td>
+</tr>
+<tr class="even">
+<td align="left">station8.7</td>
+<td align="right">-0.5401922</td>
+<td align="right">3.877499</td>
+<td align="right">-8.143586</td>
+<td align="right">7.063197</td>
+</tr>
+<tr class="odd">
+<td align="left">station9.1</td>
+<td align="right">1.0240989</td>
+<td align="right">3.878419</td>
+<td align="right">-6.581093</td>
+<td align="right">8.629297</td>
+</tr>
+<tr class="even">
+<td align="left">station9.2</td>
+<td align="right">1.6925179</td>
+<td align="right">3.875126</td>
+<td align="right">-5.906217</td>
+<td align="right">9.291258</td>
+</tr>
+<tr class="odd">
+<td align="left">station9.3</td>
+<td align="right">2.9261914</td>
+<td align="right">3.877202</td>
+<td align="right">-4.676615</td>
+<td align="right">10.529003</td>
+</tr>
+<tr class="even">
+<td align="left">station9.4</td>
+<td align="right">1.1201035</td>
+<td align="right">3.877006</td>
+<td align="right">-6.482319</td>
+<td align="right">8.722530</td>
+</tr>
+<tr class="odd">
+<td align="left">station9.5</td>
+<td align="right">2.1523910</td>
+<td align="right">3.875459</td>
+<td align="right">-5.446998</td>
+<td align="right">9.751784</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="range" class="section level2" number="1.4">
+<h2><span class="header-section-number">1.4</span> Range</h2>
+<pre class="r"><code>setwd(rprojroot::find_rstudio_root_file())
+  rbern&lt;- myrange(dir=paste0(&quot;results/&quot;,my.year,&quot;/INLA/&quot;),name=name, subfamily=&quot;binomial&quot;)
+kable(rbern, caption=&quot;Range for the Bernoulli model&quot;)</code></pre>
+<table>
+<caption>Range for the Bernoulli model</caption>
+<thead>
+<tr class="header">
+<th align="left">x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Kappa=1.27e-05</td>
+</tr>
+<tr class="even">
+<td align="left">sigmau=2.371</td>
+</tr>
+<tr class="odd">
+<td align="left">range (km)=225.243</td>
+</tr>
+<tr class="even">
+<td align="left">erreur around range (km)=175.987-276.707</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>  rgamma&lt;- myrange(dir=paste0(&quot;results/&quot;,my.year,&quot;/INLA/&quot;),name=name, subfamily=&quot;gamma&quot;)
+  
+ kable(rgamma, caption=&quot;Range for the Gamma model&quot;)</code></pre>
+<table>
+<caption>Range for the Gamma model</caption>
+<thead>
+<tr class="header">
+<th align="left">x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Kappa=3.39e-05</td>
+</tr>
+<tr class="even">
+<td align="left">sigmau=2.089</td>
+</tr>
+<tr class="odd">
+<td align="left">range (km)=83.676</td>
+</tr>
+<tr class="even">
+<td align="left">erreur around range (km)=77.227-90.293</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="validation" class="section level2" number="1.5">
+<h2><span class="header-section-number">1.5</span> Validation</h2>
+<pre class="r"><code>setwd(rprojroot::find_rstudio_root_file())
+validation_ZAG(dir=paste0(&quot;results/&quot;,my.year,&quot;/INLA/&quot;),name=name,
+                        rvarpos=2, varpos=5)</code></pre>
+<p><img src="2.0_DEP_files/figure-html/inla%20validation-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+</div>
+<div id="inla-cross-validation" class="section level2" number="1.6">
+<h2><span class="header-section-number">1.6</span> INLA
+cross-validation</h2>
+<pre class="r"><code>
+setwd(rprojroot::find_rstudio_root_file())
+load(file=paste0(&quot;data/&quot;,my.year,&quot;/INLA/INLA_CV_eggdata.RData&quot;))
+
+#do not need to do every year.
+if(new) INLA_ZAG_CV(dat = eggcv_all , res_mesh = 150, res_pred = &quot;station&quot;, trajet = 1, year=my.year, Rvar=&quot;DEP&quot;)
+# to get result use summary fitted values
+load(paste0(&quot;results/&quot;,my.year,&quot;/INLA/DEP_INLA_mesh150km_pred_station_ZAG_&quot;,my.year,&quot;_CV_trajet1.RData&quot;))
+# Extract mean from fitted values
+idb.prd &lt;- inla.stack.index(stkallBern, &quot;BernFit&quot;)$data
+Pi &lt;- Gbern$summary.fitted.values$mean[idb.prd] # il n&#39;y a pas d&#39;index pour prediction, j&#39;ai setté à NA.
+# sd.prd   &lt;- I$summary.fitted.values$sd[id.prd]
+mu &lt;- Ggamma$summary.fitted.values$mean[idb.prd]
+eggcv_all$Fit &lt;- Pi * mu
+my.formula &lt;- y ~ x # for smooth in ggplot
+
+inlastation1 &lt;- eggcv_all %&gt;%
+  ungroup() %&gt;%
+  filter(!sample_id %in% eggcv_to_fit$sample_id) %&gt;%
+  dplyr::rename(inlastation = Fit) %&gt;%
+  dplyr::select(sample_id, inlastation)
+
+
+pcv &lt;- full_join(eggt1 %&gt;% dplyr::select(sample_id, year, DEP) %&gt;% filter(sample_id %in% inlastation1$sample_id), inlastation1) %&gt;%
+  ggplot(aes(x = DEP, y = inlastation)) +
+  geom_point() +
+  geom_smooth(method = &quot;lm&quot;) +
+  basetheme+
+  stat_poly_eq(
+    formula = my.formula,
+    aes(label = paste(after_stat(eq.label), after_stat(rr.label), sep = &quot;~~~&quot;)),
+    parse = TRUE, vstep = 0.08
+  ) +geom_abline(slope=1, intercept=0, col=&quot;red&quot;, lty=2)
+##attention il faut sauvegarder eggcv pour que cette figure soit reproductible.
+
+mybreaks=c(0,10,30,100,300,1000,2000)
+
+pcv + scale_x_continuous(name = &quot;PJO calculées (N/m²/day) | Calculated DEP (N/m²/day)&quot;, trans = &quot;log10p1&quot;, breaks=mybreaks) + scale_y_continuous(name = &quot;PJO prédite (N/m²/day)\nPredicted DEP (N/m²/day)&quot;, trans = &quot;log10p1&quot;, breaks=mybreaks)</code></pre>
+<p><img src="2.0_DEP_files/figure-html/inla%20crvalidation-1.png" alt="" width="576" style="display: block; margin: auto;" /></p>
+</div>
+<div id="dep-maps" class="section level2" number="1.7">
+<h2><span class="header-section-number">1.7</span> DEP MAPs</h2>
+<pre class="r"><code>setwd(rprojroot::find_rstudio_root_file())
+predt1 &lt;- read.delim(paste0(&quot;results/&quot;,my.year,&quot;/INLA/predictions/predictions_DEP_INLA_mesh150km_pred_station_ZAG&quot;, my.year, &quot;_trajet1.txt&quot;))
+lookup &lt;-  read.delim(paste0(&quot;data/lookup_station_egg.txt&quot;))
+
+
+DEPt1a &lt;- full_join(eggt1 %&gt;%  mutate(station=as.numeric(station),
+                                      stratum=as.numeric(stratum)), left_join(predt1, lookup %&gt;% dplyr::select(-c(depth, latitude, longitude)))) %&gt;% mutate(DEP = coalesce(DEPbackup, Fit))
+
+
+DEP &lt;- full_join(lookup %&gt;%  dplyr::rename(lat=latitude, lon=longitude) %&gt;% dplyr::select(station, lat, lon),
+                 DEPt1a %&gt;% mutate(estimated = ifelse(is.na(DEPbackup) &amp; !is.na(DEP), &quot;estimated&quot;, &quot;observed&quot;))) %&gt;% 
+     mutate(latitude=coalesce(latitude, lat),
+                          longitude=coalesce(longitude,lon))
+year_to_plot=  my.year
+
+basemap2 + 
+  geom_point(data = DEP %&gt;%  filter(year %in% year_to_plot,DEP &gt; 0), aes(x = longitude, y = latitude, size = DEP, col = estimated), shape = 21, stroke=0.5) + 
+  geom_point(data = DEP %&gt;%  filter(year %in% year_to_plot,DEP == 0), aes(x = longitude, y = latitude), shape = 3, size=0.8, stroke=0.5) + 
+  facet_wrap(~year) + 
+  scale_color_manual(values = c(&quot;red&quot;, &quot;black&quot;), guide = &quot;none&quot;) + 
+  theme_few()+ theme(legend.position=&quot;bottom&quot;, 
+                     legend.key.width = unit(15, &quot;pt&quot;),
+                     plot.background = element_blank())+
+  scale_x_continuous(breaks=seq(-66,-60,2))+
+  scale_size_continuous(name=&quot;&quot;,breaks=c(seq(0, ceiling(max(DEP$DEP)), 50)),range=c(0.25,5)) </code></pre>
+<p><img src="2.0_DEP_files/figure-html/DEP-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>
+
+ggsave(paste0(&quot;img/&quot;,my.year,&quot;/DEP.png&quot;), width=4, height=4, dpi=600, units=&quot;in&quot;, bg=&quot;white&quot;)
+
+save(DEP,  file=paste0(&quot;data/&quot;,my.year,&quot;/DEP.RData&quot;))
+
+
+all_years= data.frame(year=seq(1979, my.year, 1))
+
+left_join(all_years,DEP) %&gt;% 
+ group_by(year) %&gt;%
+  dplyr::summarize(
+    DEP.p = mean(DEP, na.rm = T)) %&gt;% 
+  ggplot(aes(x=year, y=DEP.p)) +geom_point()+geom_line() +
+  ylab(&quot;Production journalière d&#39;oeufs (N/m²/jour)\nDaily egg production (N/m²/day)&quot;)+
+  xlab(&quot;Ann\u00E9e\nYear&quot;)</code></pre>
+<p><img src="2.0_DEP_files/figure-html/DEP-2.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>
+ggsave(paste0(&quot;img/&quot;,my.year,&quot;/DEP_trajet1_year.png&quot;),width = 6, height = 4, unit = &quot;in&quot;, dpi = 600)
+</code></pre>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = false;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
